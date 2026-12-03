@@ -3,6 +3,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const nav = document.querySelector('nav');
     const navToggle = document.querySelector('.mobile-menu-toggle');
     const menuLinks = document.querySelectorAll('nav a');
+    const pageLoader = document.createElement('div');
+    pageLoader.className = 'page-loader';
+    pageLoader.setAttribute('role', 'status');
+    pageLoader.setAttribute('aria-label', 'Please wait');
+    pageLoader.setAttribute('aria-hidden', 'true');
+    pageLoader.innerHTML = `
+        <div class="page-loader-content">
+            <div class="page-loader-mark">
+                <img src="logo2.png" alt="">
+                <span aria-hidden="true">X</span>
+            </div>
+            <div class="page-loader-track" aria-hidden="true"><span></span></div>
+        </div>
+    `;
+    document.body.append(pageLoader);
+
+    document.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element) || event.defaultPrevented ||
+            event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+        }
+
+        const link = event.target.closest('a');
+        if (!link || link.hasAttribute('download') ||
+            (link.target && link.target !== '_self')) {
+            return;
+        }
+
+        const destination = new URL(link.href, window.location.href);
+        if (destination.origin !== window.location.origin ||
+            (destination.pathname === window.location.pathname &&
+                destination.search === window.location.search)) {
+            return;
+        }
+
+        pageLoader.classList.add('is-active');
+        pageLoader.setAttribute('aria-hidden', 'false');
+    });
+
+    window.addEventListener('pageshow', () => {
+        pageLoader.classList.remove('is-active');
+        pageLoader.setAttribute('aria-hidden', 'true');
+    });
 
     // Smooth scrolling for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

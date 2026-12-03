@@ -100,6 +100,90 @@ h1, h2, h3, h4 {
     margin: 0 auto;
 }
 
+.page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    place-items: center;
+    background: rgba(248, 250, 252, 0.96);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.page-loader.is-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.page-loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.page-loader-mark {
+    position: relative;
+    width: 112px;
+    height: 112px;
+}
+
+.page-loader-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.page-loader-mark span {
+    position: absolute;
+    top: 34%;
+    left: 23%;
+    color: var(--primary-blue);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 2px 6px rgba(255, 255, 255, 0.9);
+    animation: loaderXTravel 1.1s ease-in-out infinite alternate;
+}
+
+.page-loader-content p {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.page-loader-track {
+    width: 132px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(75, 107, 251, 0.16);
+}
+
+.page-loader-track span {
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--gradient);
+    animation: loaderProgress 1.1s ease-in-out infinite;
+}
+
+@keyframes loaderXTravel {
+    from { transform: translateX(0); }
+    to { transform: translateX(42px); }
+}
+
+@keyframes loaderProgress {
+    from { transform: translateX(-110%); }
+    to { transform: translateX(245%); }
+}
+
 /* Buttons */
 .btn {
     display: inline-flex;
@@ -2321,7 +2405,9 @@ footer::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero::after {
+    .hero::after,
+    .page-loader-mark span,
+    .page-loader-track span {
         animation: none;
     }
 }
