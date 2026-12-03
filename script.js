@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="page-loader-content">
             <div class="page-loader-mark">
                 <img src="logo2.png" alt="">
-                <span aria-hidden="true">X</span>
             </div>
             <div class="page-loader-track" aria-hidden="true"><span></span></div>
         </div>
